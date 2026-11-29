@@ -94,6 +94,40 @@ patrocinar:{heading:'PATROCINE A CENA',sections:[['MARCA DENTRO DO CONTEXTO CERT
 const escapeHtml=(s)=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function sourceSection(id){const source=sourceCollections[id];if(!source)return '';return '<section class="section"><div class="wrap"><div class="section-head"><h2>'+source.heading+'</h2><a class="more" href="https://4sk8.com.br/'+(id==='organizar'?'organizar-campeonato':id==='loja-virtual'?'criar-skate-shop':id)+'/" target="_blank" rel="noopener">VER CONTEÚDO ORIGINAL ↗</a></div>'+source.sections.map(([heading,items])=>'<div style="margin-bottom:36px"><h3 style="font-size:30px;color:#b51a2a">'+heading+'</h3><div class="features">'+items.map(item=>'<div class="feature"><strong style="font-size:23px">'+escapeHtml(item)+'</strong></div>').join('')+'</div></div>').join('')+'</div></section>'}
 
+
+function fixCampeonatosImage(img){
+  if(img.dataset.blackBackgroundDone==='1' || !img.naturalWidth)return;
+  img.dataset.blackBackgroundDone='1';
+  try{
+    const canvas=document.createElement('canvas');
+    canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    ctx.drawImage(img,0,0);
+    const picture=ctx.getImageData(0,0,canvas.width,canvas.height);
+    const px=picture.data,w=canvas.width,h=canvas.height,n=w*h;
+    const visited=new Uint8Array(n),queue=new Int32Array(n);
+    let head=0,tail=0;
+    function add(i){
+      if(visited[i])return;
+      visited[i]=1;
+      const p=i*4,r=px[p],g=px[p+1],b=px[p+2];
+      if(r>175&&g>175&&b>175&&Math.max(r,g,b)-Math.min(r,g,b)<55)queue[tail++]=i;
+    }
+    for(let x=0;x<w;x++){add(x);add((h-1)*w+x)}
+    for(let y=0;y<h;y++){add(y*w);add(y*w+w-1)}
+    while(head<tail){
+      const i=queue[head++],p=i*4;
+      px[p]=0;px[p+1]=0;px[p+2]=0;
+      const x=i%w,y=(i-x)/w;
+      if(x>0)add(i-1);
+      if(x<w-1)add(i+1);
+      if(y>0)add(i-w);
+      if(y<h-1)add(i+w);
+    }
+    if(tail>0){ctx.putImageData(picture,0,0);img.src=canvas.toDataURL('image/jpeg',.92)}
+  }catch(e){img.dataset.blackBackgroundDone='0'}
+}
+
 function render(){let id=location.hash.slice(1)||'inicio';if(!titles[id])id='inicio';document.querySelector('#nav').innerHTML=pages.map(([n,k],i)=>'<a class="'+(id===k?'active ':'')+(i===7?'navcta':'')+'" href="'+(k==='loja-virtual'?'/criar-loja-virtual/':'#'+k)+'">'+n+'</a>').join('');document.querySelector('#footerlinks').innerHTML=pages.map(([n,k])=>'<a href="'+(k==='loja-virtual'?'/criar-loja-virtual/':'#'+k)+'">'+n+'</a>').join('');let [title,description,pic]=titles[id];const heroSrc=id==='inicio'?'assets/foto-uniao-real-vertical.webp':P[pic];const heroAlt=id==='campeonatos'?'Ilustração de caveira com cartola e óculos para Campeonatos de Skate':'Foto original de skate, sem cortes';let content='<section class="hero grain'+(id==='campeonatos'?' hero--campeonatos':'')+'"><div class="hero-copy"><span class="label">4SK8 / SKATE BRASILEIRO</span><h1>'+title+'</h1><p>'+description+'</p><div><a class="btn" href="#campeonatos">VER CAMPEONATOS ↗</a><a class="btn ghost" href="#atletas">NOSSOS ATLETAS ↗</a></div><span class="scratch">SKATE É MAIS QUE ESPORTE.</span></div><div class="hero-image" style="--hero-url:'+assetBackground(heroSrc)+'"><img src="'+(heroSrc.startsWith('data:')?heroSrc:'/'+heroSrc)+'" onerror="this.onerror=null;this.src=\''+(heroSrc.startsWith('data:')?heroSrc:B+heroSrc)+'\'" alt="'+heroAlt+'" loading="eager"></div></section><div class="ripped"></div>';
 if(id==='inicio'){content+=archiveSection(9)+champs()+block('EXPLORE <span class="red">A CENA</span>',[['ESCOLAS DE SKATE','escolas','school','APRENDER'],['ORGANIZE SEU EVENTO','organizar','event2','COMPETIR'],['PATROCINE O SKATE','patrocinar','comp2','APOIAR']]);content+='<section class="section"><div class="wrap"><div class="poster"><h2>FAÇA PARTE <br>DO <span style="color:#101010">MOVIMENTO.</span></h2><p>Skate nas ruas, nas pistas e em todos os lugares.</p></div></div></section>'+ath();}
 else if(id==='atletas') content+=ath()+'<section class="section black"><div class="wrap"><h2>SKATE NÃO <span class="red">TEM MOLDE.</span></h2><p>Quatro nomes em destaque. Mais histórias em breve.</p></div></section>';
@@ -105,6 +139,6 @@ else if(id==='escolas')content+=sourceSection(id)+block('SKATE <span class="red"
 else if(id==='organizar')content+=sourceSection(id)+block('SEU EVENTO <span class="red">NA RUA</span>',[['EVENTO SKATE NU QUINTAL','organizar','event','COMPETIÇÃO'],['JAM PARAÍBA','organizar','event2','COMUNIDADE'],['BAHIA PARK RIDERS','campeonatos','comp','CAMPEONATO']]);
 else if(id==='patrocinar')content+=sourceSection(id)+block('APOIE <span class="red">QUEM ANDA</span>',[['ATLETAS REAIS','atletas','thug','ATLETAS'],['EVENTOS DE SKATE','campeonatos','comp','EVENTOS'],['CULTURA DE RUA','organizar','event2','COMUNIDADE']]);
 else content+=sourceSection(id)+block('FAÇA PARTE <span class="red">DA CENA</span>',[['SKATE SHOPS','skate-shops','shop','LOJAS'],['CAMPEONATOS','campeonatos','event','EVENTOS'],['ATLETAS','atletas','joao','PERFIS']]);
-document.querySelector('#app').innerHTML=content;document.querySelector('nav').classList.remove('open');window.scrollTo(0,0)}
+document.querySelector('#app').innerHTML=content;if(id==='campeonatos'){const heroImg=document.querySelector('.hero--campeonatos .hero-image img');if(heroImg){if(heroImg.complete&&heroImg.naturalWidth)fixCampeonatosImage(heroImg);else heroImg.addEventListener('load',()=>fixCampeonatosImage(heroImg),{once:true});}}document.querySelector('nav').classList.remove('open');window.scrollTo(0,0)}
 window.addEventListener('hashchange',render);render();
 </script></body></html>
