@@ -65,6 +65,23 @@
  #proximos-campeonatos{grid-template-columns:minmax(0,1fr)!important}
  #proximos-campeonatos .agenda-poster{height:min(101vw,400px)}
 }
+</style><style>
+#circuito-nordestino-de-miniramp{scroll-margin-top:108px}
+#circuito-nordestino-de-miniramp .mini-encontros{display:block;grid-template-columns:1fr}
+#circuito-nordestino-de-miniramp .mini-ver-foto{position:relative;isolation:isolate;display:block;width:100%;padding:0;border:2px solid #111;overflow:hidden;background:#0c0b0a;cursor:zoom-in}
+.mini-ver-foto::before{content:"";position:absolute;inset:-16px;z-index:-1;background:url(/campeonatos/circuito-nordestino-miniramp-encontros.jpg) center/cover no-repeat;filter:blur(18px) brightness(.28)}
+#circuito-nordestino-de-miniramp .mini-ver-foto img{display:block;width:100%!important;height:186px!important;max-height:none!important;background:transparent!important;object-fit:contain!important;object-position:center;border:0!important;margin:0;filter:none;transform:none}
+.mini-ver-foto span{position:absolute;top:9px;right:9px;width:32px;height:32px;display:grid;place-items:center;font:24px/1 Arial,sans-serif;color:#fff;border:1px solid #fff;background:#111d}
+.mini-ver-foto:is(:hover,:focus-visible) span{background:#c5202d}
+.mini-ver-foto:focus-visible,#mini-fotos :focus-visible{outline:3px solid #e73342;outline-offset:2px}
+#mini-fotos{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;border:none;max-width:96vw;max-height:96vh;max-height:96dvh;color:#fff;background:#101010}
+#mini-fotos::backdrop{background:rgba(0,0,0,.9)}
+#mini-fotos form{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:7px 10px;font:700 14px/1.3 Arial,sans-serif}
+#mini-fotos a{color:white;text-decoration:underline;text-underline-offset:3px}
+#mini-fotos button{padding:8px 12px;background:#c5202d;border:0;color:white;cursor:pointer;font:inherit}
+#mini-fotos img{display:block;width:auto;height:auto;max-width:96vw;max-height:calc(96vh - 52px);max-height:calc(96dvh - 52px);object-fit:contain;margin:auto;cursor:zoom-out}
+html:has(#mini-fotos[open]){overflow:hidden}
+@media(max-width:640px){#circuito-nordestino-de-miniramp .mini-ver-foto img{height:clamp(220px,80vw,350px)!important}}
 </style></head><body class="site-page"><header id="sk8-shared-header"><div class="sk8-inner"><a aria-label="4SK8 - início" class="sk8-brand" href="../index.html"><img alt="4SK8" src="https://4sk8.com.br/assets/4sk8-logo-transparent.png"/></a><nav aria-label="Navegação principal" class="sk8-nav" id="sk8-nav"><a aria-current="page" href="../campeonatos/">Campeonatos</a><a href="https://4sk8.com.br/skate-shops/">Skate Shops</a><a href="https://4sk8.com.br/escolas/">Escolas</a><a href="https://4sk8.com.br/organizar-campeonato/">Organizar</a><a href="https://4sk8.com.br/patrocinar/">Patrocinar</a><a href="/#atletas">Atletas destacados</a><a href="../noticias/">Notícias</a><a class="sk8-cta" href="https://4sk8.com.br/criar-loja-virtual/">Criar Loja Virtual</a><a aria-label="Instagram da 4SK8 Brasil" class="sk8-instagram" href="https://www.instagram.com/4sk8brasil/" rel="noopener noreferrer" target="_blank" title="Segue a 4SK8 no Instagram"><svg aria-hidden="true" fill="none" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="21"><rect height="19" rx="5.5" width="19" x="2.5" y="2.5"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.6" cy="6.7" fill="currentColor" r="1" stroke="none"></circle></svg><span class="sk8-instagram-label">Segue no Insta</span></a></nav><button aria-controls="sk8-nav" aria-expanded="false" aria-label="Abrir menu" class="sk8-toggle" type="button">☰</button></div></header>
 <section class="editorial-hero"><div class="wrap editorial-hero-grid">
 <div class="editorial-hero-media person-frame"><img alt="Jam Session e campeonatos de skate" class="person-safe" src="https://4sk8.com.br/assets/event-jam-paraiba.jpg"/><div class="editorial-hero-caption">A cena cresce quando tem evento, pista, organização e gente na arquibancada.</div></div>
@@ -119,7 +136,7 @@
 </div>
 <a href="https://www.instagram.com/skatenuquintal6/" rel="noopener" target="_blank">Instagram ↗</a>
 </article>
-<article class="local-compact-card">
+<article id="circuito-nordestino-de-miniramp" class="local-compact-card">
 <div class="local-compact-top">
 <div class="local-num">02</div>
 <div>
@@ -127,6 +144,12 @@
 <h3>Circuito Nordestino de Miniramp</h3>
 <p>Etapas regionais conectando diferentes cidades, pistas e organizadores do Nordeste.</p>
 </div>
+</div>
+<div class="local-thumbs mini-encontros">
+<button class="mini-ver-foto" type="button" aria-haspopup="dialog" aria-controls="mini-fotos" aria-label="Ampliar as fotos do Circuito Nordestino de Miniramp">
+<img src="/campeonatos/circuito-nordestino-miniramp-encontros.jpg" width="1080" height="1350" loading="lazy" alt="Três fotos de grupos de skatistas reunidos nas etapas do Circuito Nordestino de Miniramp">
+<span aria-hidden="true">+</span>
+</button>
 </div>
 <a href="https://circuitominiramp.com.br/" rel="noopener" target="_blank">Site ↗</a>
 </article>
@@ -278,4 +301,20 @@ box.querySelector("a").href="/noticias/diy-world-tour-brasil-2027/#"+t.dataset.d
 box.showModal()});
 box.querySelector("button").onclick=()=>box.close();box.querySelector("a").onclick=()=>box.close();
 box.addEventListener("click",e=>{if(e.target===box)box.close()})})();
+</script><dialog id="mini-fotos" aria-label="Circuito Nordestino de Miniramp">
+<form method="dialog"><a href="/campeonatos/circuito-nordestino-miniramp-encontros.jpg" target="_blank" rel="noopener">Tamanho original</a><button type="submit" autofocus>Fechar ×</button></form>
+<img src="/campeonatos/circuito-nordestino-miniramp-encontros.jpg" alt="Três fotos de grupos de skatistas reunidos nas etapas do Circuito Nordestino de Miniramp" loading="lazy">
+</dialog>
+<script>
+(() => {
+ const open = document.querySelector('.mini-ver-foto');
+ const box = document.getElementById('mini-fotos');
+ open.addEventListener('click', () => {
+  if (typeof box.showModal === 'function') box.showModal();
+  else window.location.assign(open.querySelector('img').src);
+ });
+ box.addEventListener('click', e => {
+  if (e.target === box || e.target.tagName === 'IMG') box.close();
+ });
+})();
 </script></body></html>
