@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://4sk8.com.br/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://4sk8.com.br/campeonatos/</loc>
@@ -36,7 +36,7 @@
   </url>
   <url>
     <loc>https://4sk8.com.br/noticias/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://4sk8.com.br/noticias/bahia-park-riders-2026/</loc>
@@ -143,5 +143,9 @@
   <url>
     <loc>https://4sk8.com.br/noticias/brasileiro-skate-2026-resultados-street-park/</loc>
     <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://4sk8.com.br/noticias/natal-licitacao-pista-de-skate-pitimbu/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>
