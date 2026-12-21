@@ -47,23 +47,20 @@
 .editorial-hero .hero-meta{flex-wrap:wrap}
 }
 </style><style>
-#proximos-campeonatos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;scroll-margin-top:106px}
-@media(min-width:981px){
- #proximos-campeonatos{grid-template-columns:repeat(6,minmax(0,1fr))!important}
- #proximos-campeonatos>.champ-card{grid-column:span 2}
- #proximos-campeonatos>.champ-card:is(#diy-sao-paulo,#diy-floripa){grid-column:span 3}
-}
+#proximos-campeonatos,#eventos-dezembro-2026{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;scroll-margin-top:106px}
 @media(min-width:721px) and (max-width:980px){
- #proximos-campeonatos>#asa-delta-old-school-2026{grid-column:1/-1}
+ #proximos-campeonatos,#eventos-dezembro-2026{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #proximos-campeonatos>#rei-do-disco-4-edicao-natal-2027,#eventos-dezembro-2026>#asa-delta-old-school-2026{grid-column:1/-1}
 }
-#proximos-campeonatos .champ-card{min-width:0;scroll-margin-top:106px}
-#proximos-campeonatos .agenda-poster{display:block;background:#111;height:clamp(310px,31vw,410px);padding:0}
-#proximos-campeonatos .agenda-poster img{display:block;width:100%!important;height:100%!important;max-height:none!important;object-position:center;object-fit:contain!important}
+#proximos-campeonatos .diy-shot{height:clamp(310px,31vw,410px)}
+:is(#proximos-campeonatos,#eventos-dezembro-2026) .champ-card{min-width:0;scroll-margin-top:106px}
+:is(#proximos-campeonatos,#eventos-dezembro-2026) .agenda-poster{display:block;background:#111;height:clamp(310px,31vw,410px);padding:0}
+:is(#proximos-campeonatos,#eventos-dezembro-2026) .agenda-poster img{display:block;width:100%!important;height:100%!important;max-height:none!important;object-position:center;object-fit:contain!important}
 @media(max-width:720px){
  .champ-section-title{flex-wrap:wrap!important;gap:10px!important}
  .champ-section-title>p{box-sizing:border-box;white-space:normal!important;min-width:0!important;width:100%!important;max-width:100%!important;overflow-wrap:anywhere}
- #proximos-campeonatos{grid-template-columns:minmax(0,1fr)!important}
- #proximos-campeonatos .agenda-poster{height:min(101vw,400px)}
+ :is(#proximos-campeonatos,#eventos-dezembro-2026){grid-template-columns:minmax(0,1fr)!important}
+ :is(#proximos-campeonatos,#eventos-dezembro-2026) .agenda-poster{height:min(101vw,400px)}
 }
 </style><style>
 #circuito-nordestino-de-miniramp{scroll-margin-top:108px}
@@ -111,9 +108,11 @@ html:has(#mini-fotos[open]){overflow:hidden}
 <p>Programação dos próximos eventos. Confira os detalhes nas fontes oficiais.</p>
 </div>
 <section class="champ-list" id="proximos-campeonatos">
-<article class="champ-card" id="prea-skate-camp-2026"><a class="agenda-poster" href="/campeonatos/prea-skate-camp-2026/"><img src="/assets/prea-skate-camp-2026-cartaz.webp" alt="Cartaz e programação do Preá Skate Camp 2026"></a><div class="body"><div class="date">19–20 dezembro 2026 · Caruaru/PE</div><h3>Preá Skate Camp 2026</h3><p>Praça Nova Euterpe. Veja o cronograma do evento.</p><a class="source" href="/campeonatos/prea-skate-camp-2026/">Ver cronograma ↗</a></div></article>
-<article class="champ-card" id="game-and-trick-de-natal-2026"><a class="agenda-poster" href="/campeonatos/game-and-trick-de-natal-2026/"><img src="/campeonatos/game-and-trick-de-natal-2026/cartaz.webp" width="1200" height="1456" alt="Cartaz do Game and Trick de Natal, em Belém, no dia 19 de dezembro de 2026 às 15h"></a><div class="body"><div class="date">19 de dezembro de 2026 · Belém/PA</div><h3>Game and Trick de Natal</h3><p>A partir das 15h no Parque da Cidade. Game of Skate feminino e em dupla, Best Trick e roda de conversa. Inscrições na hora.</p><a class="source" href="/campeonatos/game-and-trick-de-natal-2026/">Ver programação e prêmios</a></div></article>
-<article class="champ-card" id="asa-delta-old-school-2026"><a class="agenda-poster" href="/campeonatos/asa-delta-old-school-2026/"><img src="/campeonatos/asa-delta-old-school-2026/cartaz.webp" width="1184" height="1408" alt="Cartaz do 1º Asa Delta Old School, em Fortaleza, dia 20 de dezembro de 2026 às 14h"></a><div class="body"><div class="date">20 de dezembro de 2026 · Fortaleza/CE</div><h3>1º Asa Delta Old School</h3><p>A partir das 14h na Praça Luíza Távora (CEART). Jam e Best Trick para skatistas acima de 40 anos. Inscrição de R$ 15.</p><a class="source" href="/campeonatos/asa-delta-old-school-2026/">Ver cartaz e premiação</a></div></article>
+<article class="champ-card" id="rei-do-disco-4-edicao-natal-2027">
+<a class="agenda-poster" href="/noticias/rei-do-disco-4-edicao-natal-2027/"><img src="/noticias/rei-do-disco-4-edicao-natal-2027/cartaz.webp" width="1080" height="1716" alt="Cartaz da 4ª edição do Rei do Disco, em 10 de janeiro de 2027, na Praça do Disco, em Ponta Negra, Natal."></a>
+<div class="body"><div class="date"><time datetime="2027-01-10">10 de janeiro de 2027</time> · Natal/RN</div><h3>Rei do Disco · 4ª edição</h3>
+<p>Praça do Disco, em Ponta Negra. Mutirão pela manhã e, à tarde, Trick for Cash e Best Trick com premiação em dinheiro. Inscrição gratuita.</p>
+<a class="source" href="/noticias/rei-do-disco-4-edicao-natal-2027/">Ver programação e inscrição ↗</a></div></article>
 <article class="champ-card" id="diy-sao-paulo"><button type="button" class="diy-button diy-sao-paulo" aria-label="Ampliar São Paulo · Uspot · 23/01/2027" data-city="São Paulo · Uspot · 23/01/2027" data-diy="sao-paulo"><span class="diy-shot"><span class="diy-poster"></span><span class="diy-lens"><span class="diy-detail"></span></span><span class="diy-plus">+</span></span></button><div class="body"><div class="date">23 de janeiro de 2027 · São Paulo/SP</div><h3>DIY World Tour · Uspot</h3><a class="source" href="/noticias/diy-world-tour-brasil-2027/#sao-paulo">Ver etapa de São Paulo ↗</a></div></article><article class="champ-card" id="diy-floripa"><button type="button" class="diy-button diy-floripa" aria-label="Ampliar Floripa · Entulho · 30/01/2027" data-city="Floripa · Entulho · 30/01/2027" data-diy="floripa"><span class="diy-shot"><span class="diy-poster"></span><span class="diy-lens"><span class="diy-detail"></span></span><span class="diy-plus">+</span></span></button><div class="body"><div class="date">30 de janeiro de 2027 · Floripa/SC</div><h3>DIY World Tour · Entulho</h3><a class="source" href="/noticias/diy-world-tour-brasil-2027/#floripa">Ver etapa de Floripa ↗</a></div></article>
 </section>
 <div class="champ-section-title" id="eventos-locais">
@@ -181,7 +180,7 @@ html:has(#mini-fotos[open]){overflow:hidden}
 <img alt="Rei do Disco - skate" loading="lazy" src="https://4sk8.com.br/assets/rei-do-disco-01.jpg"/>
 <img alt="Rei do Disco - encontro" loading="lazy" src="https://4sk8.com.br/assets/rei-do-disco-02.jpg"/>
 </div>
-<span class="local-muted">Arquivo 4SK8</span>
+<a href="/noticias/rei-do-disco-4-edicao-natal-2027/">Ver a 4ª edição ↗</a>
 </article>
 <article class="local-compact-card">
 <div class="local-compact-top">
@@ -221,6 +220,11 @@ html:has(#mini-fotos[open]){overflow:hidden}
 <h2>Aconteceu recentemente</h2>
 <p>Registros de eventos já realizados; não aparecem mais na agenda futura.</p>
 </div>
+<section class="champ-list" id="eventos-dezembro-2026">
+<article class="champ-card" id="prea-skate-camp-2026"><a class="agenda-poster" href="/campeonatos/prea-skate-camp-2026/"><img src="/assets/prea-skate-camp-2026-cartaz.webp" alt="Cartaz e programação do Preá Skate Camp 2026"></a><div class="body"><div class="date">19–20 dezembro 2026 · Caruaru/PE</div><h3>Preá Skate Camp 2026</h3><p>Praça Nova Euterpe. Veja o cronograma do evento.</p><a class="source" href="/campeonatos/prea-skate-camp-2026/">Ver cronograma ↗</a></div></article>
+<article class="champ-card" id="game-and-trick-de-natal-2026"><a class="agenda-poster" href="/campeonatos/game-and-trick-de-natal-2026/"><img src="/campeonatos/game-and-trick-de-natal-2026/cartaz.webp" width="1200" height="1456" alt="Cartaz do Game and Trick de Natal, em Belém, no dia 19 de dezembro de 2026 às 15h"></a><div class="body"><div class="date">19 de dezembro de 2026 · Belém/PA</div><h3>Game and Trick de Natal</h3><p>A partir das 15h no Parque da Cidade. Game of Skate feminino e em dupla, Best Trick e roda de conversa. Inscrições na hora.</p><a class="source" href="/campeonatos/game-and-trick-de-natal-2026/">Ver programação e prêmios</a></div></article>
+<article class="champ-card" id="asa-delta-old-school-2026"><a class="agenda-poster" href="/campeonatos/asa-delta-old-school-2026/"><img src="/campeonatos/asa-delta-old-school-2026/cartaz.webp" width="1184" height="1408" alt="Cartaz do 1º Asa Delta Old School, em Fortaleza, dia 20 de dezembro de 2026 às 14h"></a><div class="body"><div class="date">20 de dezembro de 2026 · Fortaleza/CE</div><h3>1º Asa Delta Old School</h3><p>A partir das 14h na Praça Luíza Távora (CEART). Jam e Best Trick para skatistas acima de 40 anos. Inscrição de R$ 15.</p><a class="source" href="/campeonatos/asa-delta-old-school-2026/">Ver cartaz e premiação</a></div></article>
+</section>
 <section class="champ-list recent-text-only">
 <article class="champ-card" id="sls-super-crown-2026"><div class="body"><div class="date">12–13 dezembro 2026 · São Paulo/SP</div><h3>SLS Super Crown World Championship 2026</h3><p>Super Crown no Ginásio do Ibirapuera. Sora Shirai e Yumeka Oda conquistaram os títulos. Giovanni Vianna ficou com o bronze.</p><a class="source" href="/noticias/sls-super-crown-2026-final-masculina/">Resultado masculino ↗</a><br><a class="source" href="/noticias/sls-super-crown-2026-final-feminina/">Resultado feminino ↗</a><br><a class="source" href="/noticias/sls-super-crown-2026-nations-cup/">Nations Cup ↗</a></div></article>
 <article class="champ-card" id="brasileiro-park-2026"><div class="body"><div class="date">12–13 dezembro 2026 · Curitiba/PR</div><h3>Campeonato Brasileiro de Skateboarding — Park</h3><p>Na Love City, Maria Eduarda Santos e João Vitor Indiani venceram o Park Amador. Confira os sete pódios de Curitiba.</p><a class="source" href="/noticias/brasileiro-skate-2026-resultados-street-park/#podios-park">Ver resultados do Park ↗</a><br><a class="source" href="https://fpsk8.com.br/lista-de-convocados-para-o-brasileiro-de-park-2026/" rel="noopener" target="_blank">Convocação — Federação Paulista ↗</a></div></article>
